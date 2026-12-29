@@ -1,0 +1,304 @@
+{
+    "name": "ridealong",
+    "displayName": "Ridealong",
+    "description": "Follow your Claude Code agents live in VS Code: every file they read and change, at your own pace.",
+    "version": "0.9.0",
+    "publisher": "pieterneyt",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "extensionKind": [
+        "ui"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.cjs",
+    "contributes": {
+        "commands": [
+            {
+                "command": "ridealong.next",
+                "title": "Next Step",
+                "category": "Ridealong",
+                "icon": "$(arrow-right)"
+            },
+            {
+                "command": "ridealong.previous",
+                "title": "Previous Step",
+                "category": "Ridealong",
+                "icon": "$(arrow-left)"
+            },
+            {
+                "command": "ridealong.openFile",
+                "title": "Open File",
+                "category": "Ridealong",
+                "icon": "$(go-to-file)"
+            },
+            {
+                "command": "ridealong.startFollowing",
+                "title": "Follow the Agent",
+                "category": "Ridealong",
+                "icon": "$(eye-closed)"
+            },
+            {
+                "command": "ridealong.stopFollowing",
+                "title": "Stop Following",
+                "category": "Ridealong",
+                "icon": "$(eye)"
+            },
+            {
+                "command": "ridealong.open",
+                "title": "Open Agent",
+                "category": "Ridealong"
+            },
+            {
+                "command": "ridealong.showStep",
+                "title": "Show Step",
+                "category": "Ridealong"
+            },
+            {
+                "command": "ridealong.newAgent",
+                "title": "New Agent",
+                "category": "Ridealong",
+                "icon": "$(add)",
+                "enablement": "ridealong.herdr"
+            },
+            {
+                "command": "ridealong.connectHerdr",
+                "title": "Connect to herdr",
+                "category": "Ridealong"
+            },
+            {
+                "command": "ridealong.newSpace",
+                "title": "New Space",
+                "category": "Ridealong",
+                "icon": "$(new-folder)",
+                "enablement": "ridealong.herdr"
+            },
+            {
+                "command": "ridealong.message",
+                "title": "Send Message",
+                "category": "Ridealong",
+                "icon": "$(comment)"
+            },
+            {
+                "command": "ridealong.askAboutCode",
+                "title": "Ask the Agent About This Code",
+                "category": "Ridealong",
+                "icon": "$(comment)"
+            },
+            {
+                "command": "ridealong.speak",
+                "title": "Speak",
+                "category": "Ridealong",
+                "icon": "$(mic)"
+            },
+            {
+                "command": "ridealong.stopSpeaking",
+                "title": "Stop Listening",
+                "category": "Ridealong",
+                "icon": "$(mic-filled)"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "ridealong.next",
+                "key": "alt+right",
+                "when": "resourceScheme == ridealong"
+            },
+            {
+                "command": "ridealong.previous",
+                "key": "alt+left",
+                "when": "resourceScheme == ridealong"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "ridealong.previous",
+                    "when": "resourceScheme == ridealong",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "ridealong.next",
+                    "when": "resourceScheme == ridealong",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "ridealong.openFile",
+                    "when": "resourceScheme == ridealong",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "ridealong.startFollowing",
+                    "when": "resourceScheme == ridealong && !ridealong.following",
+                    "group": "navigation@0"
+                },
+                {
+                    "command": "ridealong.stopFollowing",
+                    "when": "resourceScheme == ridealong && ridealong.following",
+                    "group": "navigation@0"
+                },
+                {
+                    "command": "ridealong.askAboutCode",
+                    "when": "resourceScheme == ridealong && ridealong.herdr",
+                    "group": "navigation@4"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "ridealong.startFollowing",
+                    "when": "view == ridealong.agents && !ridealong.following",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "ridealong.stopFollowing",
+                    "when": "view == ridealong.agents && ridealong.following",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "ridealong.newSpace",
+                    "when": "view == ridealong.agents && ridealong.herdr",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "ridealong.speak",
+                    "when": "view == terminal && !terminalDictationInProgress",
+                    "group": "navigation@-10"
+                },
+                {
+                    "command": "ridealong.stopSpeaking",
+                    "when": "view == terminal && terminalDictationInProgress",
+                    "group": "navigation@-10"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "ridealong.open",
+                    "when": "false"
+                },
+                {
+                    "command": "ridealong.showStep",
+                    "when": "false"
+                },
+                {
+                    "command": "ridealong.newAgent",
+                    "when": "false"
+                },
+                {
+                    "command": "ridealong.message",
+                    "when": "false"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "ridealong.newAgent",
+                    "when": "view == ridealong.agents && viewItem == space",
+                    "group": "inline"
+                },
+                {
+                    "command": "ridealong.message",
+                    "when": "view == ridealong.agents && viewItem == herdrAgent",
+                    "group": "inline@2"
+                },
+                {
+                    "command": "ridealong.speak",
+                    "when": "view == ridealong.agents && viewItem == herdrAgent && !terminalDictationInProgress",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "ridealong.stopSpeaking",
+                    "when": "view == ridealong.agents && viewItem == herdrAgent && terminalDictationInProgress",
+                    "group": "inline@1"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "ridealong.askAboutCode",
+                    "when": "ridealong.herdr",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "ridealong",
+                    "title": "Ridealong",
+                    "icon": "media/ridealong.svg"
+                }
+            ]
+        },
+        "views": {
+            "ridealong": [
+                {
+                    "id": "ridealong.agents",
+                    "name": "Agents",
+                    "icon": "media/ridealong.svg"
+                }
+            ]
+        },
+        "viewsWelcome": [
+            {
+                "view": "ridealong.agents",
+                "contents": "No agents yet. An agent appears here as soon as it reads or changes a file."
+            },
+            {
+                "view": "ridealong.agents",
+                "when": "!ridealong.herdr",
+                "contents": "Do you use herdr? Connect to see and steer its agents here.\n[Connect to herdr](command:ridealong.connectHerdr)"
+            },
+            {
+                "view": "ridealong.agents",
+                "when": "ridealong.herdr",
+                "contents": "[New Space](command:ridealong.newSpace)"
+            }
+        ],
+        "configurationDefaults": {
+            "terminal.integrated.enableImages": true
+        },
+        "configuration": {
+            "title": "Ridealong",
+            "properties": {
+                "ridealong.sounds": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Play a sound when an agent in herdr finishes or needs you."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "typecheck": "tsc",
+        "test": "node --test \"test/*.test.ts\"",
+        "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs",
+        "package": "npm run typecheck && npm test && npm run build && vsce package --no-dependencies"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "@types/vscode": "~1.100.0",
+        "@vscode/vsce": "^4.1.1",
+        "esbuild": "^0.28.2",
+        "typescript": "^7.1.2"
+    },
+    "license": "MIT",
+    "author": "PieterNeyt",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/PieterNeyt/ridealong.git"
+    },
+    "homepage": "https://github.com/PieterNeyt/ridealong#readme",
+    "bugs": "https://github.com/PieterNeyt/ridealong/issues",
+    "keywords": [
+        "claude code",
+        "agents",
+        "diff",
+        "follow",
+        "herdr"
+    ]
+}

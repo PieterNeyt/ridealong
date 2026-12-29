@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.vsix
+gpui-kit.d.ts
+jsconfig.json
